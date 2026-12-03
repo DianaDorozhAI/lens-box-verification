@@ -14,9 +14,10 @@ https://huggingface.co/onnxmodelzoo/mobilenetv2-12
 ONNX Runtime Web выполняет модель в браузере (MIT).
 https://github.com/microsoft/onnxruntime
 
-Лавандовая палитра взята из MIT-шаблона Kedhareswer Naidu.
+Первая версия интерфейса использовала MIT-шаблон Kedhareswer Naidu.
 https://21st.dev/@kedhareswer/templates/ai-customer-support-landing-page
-Текстура обложки вдохновлена Dither от Panto.
-https://21st.dev/@panto/templates/dither-ascii-dither-3d-devtool-landing-page
+
+Светлые и графитовые поверхности текущего оформления основаны на Hushkey от 8B, MIT.
+https://github.com/8bsite/product-landing-page-template/tree/45ad9bda20050d0ce3368e92297119538db24ab8
 
 Шрифт Inter распространяется по SIL Open Font License.

@@ -16,10 +16,10 @@
   "test_client_false_empty": 0,
   "exact_scenes": 12,
   "exact_cells": 72,
+  "unsupported_rejected": 5,
   "checks": [
     {
       "scene": "01-full.jpg",
-      "scenario": "full",
       "expected": [
         "match",
         "match",
@@ -40,9 +40,8 @@
     },
     {
       "scene": "02-missing.jpg",
-      "scenario": "missing",
       "expected": [
-        "missing",
+        "likelyMissing",
         "match",
         "match",
         "match",
@@ -50,7 +49,7 @@
         "match"
       ],
       "observed": [
-        "missing",
+        "likelyMissing",
         "match",
         "match",
         "match",
@@ -61,7 +60,6 @@
     },
     {
       "scene": "03-wrong.jpg",
-      "scenario": "wrong",
       "expected": [
         "match",
         "wrong",
@@ -82,7 +80,6 @@
     },
     {
       "scene": "04-unreadable.jpg",
-      "scenario": "unreadable",
       "expected": [
         "match",
         "match",
@@ -103,7 +100,6 @@
     },
     {
       "scene": "05-full.jpg",
-      "scenario": "full",
       "expected": [
         "match",
         "match",
@@ -124,10 +120,9 @@
     },
     {
       "scene": "06-missing.jpg",
-      "scenario": "missing",
       "expected": [
         "match",
-        "missing",
+        "likelyMissing",
         "match",
         "match",
         "match",
@@ -135,7 +130,7 @@
       ],
       "observed": [
         "match",
-        "missing",
+        "likelyMissing",
         "match",
         "match",
         "match",
@@ -145,7 +140,6 @@
     },
     {
       "scene": "07-wrong.jpg",
-      "scenario": "wrong",
       "expected": [
         "match",
         "match",
@@ -166,7 +160,6 @@
     },
     {
       "scene": "08-unreadable.jpg",
-      "scenario": "unreadable",
       "expected": [
         "match",
         "match",
@@ -187,7 +180,6 @@
     },
     {
       "scene": "09-full.jpg",
-      "scenario": "full",
       "expected": [
         "match",
         "match",
@@ -208,11 +200,10 @@
     },
     {
       "scene": "10-missing.jpg",
-      "scenario": "missing",
       "expected": [
         "match",
         "match",
-        "missing",
+        "likelyMissing",
         "match",
         "match",
         "match"
@@ -220,7 +211,7 @@
       "observed": [
         "match",
         "match",
-        "missing",
+        "likelyMissing",
         "match",
         "match",
         "match"
@@ -229,7 +220,6 @@
     },
     {
       "scene": "11-wrong.jpg",
-      "scenario": "wrong",
       "expected": [
         "match",
         "match",
@@ -250,7 +240,6 @@
     },
     {
       "scene": "12-unreadable.jpg",
-      "scenario": "unreadable",
       "expected": [
         "match",
         "match",
@@ -269,5 +258,33 @@
       ],
       "correct": true
     }
-  ]
+  ],
+  "unsupported": [
+    {
+      "fixture": "client-layout-1",
+      "response": "layout not verified",
+      "noSlotClaims": true
+    },
+    {
+      "fixture": "client-layout-2",
+      "response": "layout not verified",
+      "noSlotClaims": true
+    },
+    {
+      "fixture": "client-layout-3",
+      "response": "layout not verified",
+      "noSlotClaims": true
+    },
+    {
+      "fixture": "client-layout-4",
+      "response": "layout not verified",
+      "noSlotClaims": true
+    },
+    {
+      "fixture": "rotated synthetic box",
+      "response": "layout not verified",
+      "noSlotClaims": true
+    }
+  ],
+  "interpretation": "Client-photo metrics are occupancy only on selected crops. The browser uses score bands for suggestions and defers unsupported layouts. UI labels are not calibrated probabilities."
 }

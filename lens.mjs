@@ -1,8 +1,31 @@
 import * as ort from './runtime/ort.wasm.min.mjs';
+import { hasLayoutEvidence, slotState } from './inspection.mjs';
 
 const strings={
  ru:{back:'К репозиторию',eyebrow:'MVP · Компьютерное зрение',title:'Проверка боксов с линзами',intro:'Считайте штрихкоды коробочек с одного кадра и сверьте их с эталонной комплектацией.',choose:'Источник кадра',full:'Полный бокс',missing:'Нет коробочки',wrong:'Неверный код',unreadable:'Код закрыт',camera:'Камера',upload:'Загрузить фото',guide:'Снимайте сверху. Совместите бокс с рамкой и оставьте штрихкоды открытыми.',reference:'Эталонные штрихкоды',referenceHelp:'По одному коду на ячейку, по рядам слева направо',run:'Проверить кадр',capture:'Снять и проверить',result:'Сверка с эталоном',idle:'Выберите кадр или откройте камеру.',checking:'Считываю маркировку…',done:'Комплектация совпала',problem:'Обнаружено расхождение',declined:'Камера недоступна. Загрузите снимок или выберите пример.',failed:'Кадр обработать не удалось.',refError:'Укажите шесть ожидаемых кодов, по одному на строку.',match:'Совпало',statusMissing:'Нет коробочки',statusWrong:'Другой код',statusUnreadable:'Код не считался',sample:'Демонстрационные коробочки и тестовые штрихкоды.',own:'Кадр обрабатывается в браузере.',metrics:'Протокол испытаний',model:'Модель ONNX',credits:'Модель и лицензии',compare:(a,b)=>a+' / '+b+' совпадений',list:'Результаты по ячейкам'},
  en:{back:'Back to repository',eyebrow:'MVP · Computer vision',title:'Check contact lens box contents',intro:'Read individual carton barcodes in one shot and compare them with the expected contents.',choose:'Image source',full:'Complete box',missing:'Missing carton',wrong:'Wrong code',unreadable:'Obscured code',camera:'Camera',upload:'Upload photo',guide:'Shoot from above. Align the box with the guide and leave all barcodes visible.',reference:'Reference barcodes',referenceHelp:'One code per slot, in row order from left to right',run:'Check image',capture:'Capture and check',result:'Reference check',idle:'Choose an image or open the camera.',checking:'Reading the labels…',done:'Contents match',problem:'Discrepancy found',declined:'Camera unavailable. Upload a photo or choose an example.',failed:'The image could not be processed.',refError:'Enter six expected codes, one per line.',match:'Match',statusMissing:'Carton missing',statusWrong:'Different code',statusUnreadable:'Code unreadable',sample:'Demo cartons with test barcodes.',own:'The image is processed in your browser.',metrics:'Test results',model:'ONNX model',credits:'Model and licenses',compare:(a,b)=>a+' / '+b+' matches',list:'Slot-by-slot results'}
+};
+const guidance = {
+  ru: {
+    guide: 'Для бокса на шесть ячеек. Снимите сверху: оба ряда целиком в кадре, штрихкоды видны.',
+    likelyMissing: 'Возможно, пустая ячейка', statusUnreadable: 'Упаковка видна, код не считался',
+    review: 'Не удалось определить наличие', issueLayout: 'Сверка по этому кадру недоступна',
+    issueLayoutNext: 'Не удалось сверить раскладку по обоим рядам. Переснимите бокс сверху или проверьте его вручную.',
+    needsCheck: 'Есть ячейки для проверки', progress: (verified, review) => `${verified} совпало · ${review} проверить`,
+    manualChoice: 'Проверка сотрудником', manualEmpty: 'Подтверждаю: пусто', manualOccupied: 'Подтверждаю: есть упаковка',
+    reviewed: 'Проверено сотрудником', matchEvidence: 'Код считан и совпал', wrongEvidence: 'Другой считанный код',
+    likelyEvidence: 'Оценка по изображению · ожидаемый код из эталона',
+  },
+  en: {
+    guide: 'For a six-slot box. Shoot from above with both rows in frame and the barcodes visible.',
+    likelyMissing: 'Likely empty', statusUnreadable: 'Carton visible, code unreadable',
+    review: 'Could not determine occupancy', issueLayout: 'This image could not be verified',
+    issueLayoutNext: 'The layout could not be matched in both rows. Retake the photo from above or check the box by hand.',
+    needsCheck: 'Some slots need a check', progress: (verified, review) => `${verified} matched · ${review} to review`,
+    manualChoice: 'Manual check', manualEmpty: 'Confirmed: empty', manualOccupied: 'Confirmed: carton present',
+    reviewed: 'Manually checked', matchEvidence: 'Observed code matched', wrongEvidence: 'Different observed code',
+    likelyEvidence: 'Image estimate · expected code from reference',
+  },
 };
 const $=id=>document.getElementById(id);
 const bind=value=>value.replace(/(?<![\p{L}\p{N}\p{M}-])((?:(?:а|в|и|к|о|с|у|я|до|за|из|на|не|но|об|от|по|со) +)+)(?=[«“"(\p{L}\p{N}])/giu,
@@ -10,12 +33,12 @@ const bind=value=>value.replace(/(?<![\p{L}\p{N}\p{M}-])((?:(?:а|в|и|к|о|с
 const params=new URLSearchParams(location.search);
 const browserLocale=document.cookie.match(/(?:^|;\s*)(?:locale|NEXT_LOCALE)=(ru|en)/)?.[1];
 let locale=params.get('lang')==='en'?'en':params.get('lang')==='ru'?'ru':browserLocale||'ru';
-const read=(key,...args)=>{const a=strings[locale][key];const s=typeof a==='function'?a(...args):a;return locale==='ru'?bind(s):s;};
+const read=(key,...args)=>{const a=guidance[locale][key]??strings[locale][key];const s=typeof a==='function'?a(...args):a;return locale==='ru'?bind(s):s;};
 const buttons=[...document.querySelectorAll('[data-sample]')];
 const photo=$('photo'), video=$('viewfinder');
 const frame=document.createElement('canvas'), ctx=frame.getContext('2d',{willReadFrequently:true});
 const patch=document.createElement('canvas'), pctx=patch.getContext('2d',{willReadFrequently:true});
-const statusText={match:'match',missing:'statusMissing',wrong:'statusWrong',unreadable:'statusUnreadable'};
+const statusText={match:'matchEvidence',likelyMissing:'likelyMissing',wrong:'wrongEvidence',unreadable:'statusUnreadable',review:'review'};
 let config, current='missing', media, prediction, issue, busy=false, ready=false, sessionPromise, reader, hints, version=0;
 
 function session(){
@@ -40,14 +63,14 @@ function update(){
   for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.sample===current));
   const title=$('verdict'), sub=$('subresult');
   const matches=prediction?.filter(p=>p.state==='match').length;
+  const open=prediction?.filter(p=>!['match','wrong'].includes(p.state)&&!p.manual).length;
+  const hasWrong=prediction?.some(p=>p.state==='wrong');
+  const allMatched=prediction&&matches===prediction.length;
   title.className='verdict';
-  title.textContent=read(busy?'checking':issue||(!prediction?'idle':matches===6?'done':'problem'));
-  if(issue||prediction&&matches!==6)title.classList.add('error');
-  if(prediction&&matches===6)title.classList.add('full');
-  const missing=prediction?.flatMap((p,i)=>p.state==='missing'?[String.fromCharCode(65+i)+' · '+p.expected]:[]);
-  sub.textContent=missing?.length
-    ? (locale==='ru'?'Не хватает ':'Missing ')+missing.join(', ')
-    : prediction?read('compare',matches,prediction.length):'';
+  title.textContent=read(busy?'checking':issue??(!prediction?'idle':allMatched?'done':hasWrong?'problem':open?'needsCheck':'reviewed'));
+  if(issue||hasWrong)title.classList.add('error');
+  if(allMatched)title.classList.add('full');
+  sub.textContent=issue==='issueLayout'?read('issueLayoutNext'):prediction?read('progress',matches,open):'';
   drawPrediction();
 }
 function drawPrediction(){
@@ -59,12 +82,33 @@ function drawPrediction(){
     item.dataset.state=p.state;
     code.textContent=label+' · '+p.expected;
     text.textContent=read(statusText[p.state])+(p.state==='wrong'?' · '+p.observed:'');
-    item.append(code,text);rows.append(item);
+    item.append(code,text);
+    if(p.state==='likelyMissing'){
+      const evidence=document.createElement('span');
+      evidence.className='evidence';
+      evidence.textContent=read('likelyEvidence');
+      item.append(evidence);
+    }
+    if(!['match','wrong'].includes(p.state)){
+      const decision=document.createElement('select');
+      decision.setAttribute('aria-label',`${label} · ${read('manualChoice')}`);
+      for(const [value,key] of [['','manualChoice'],['empty','manualEmpty'],['occupied','manualOccupied']]){
+        decision.add(new Option(read(key),value,value===p.manual,value===p.manual));
+      }
+      decision.addEventListener('change',()=>{
+        const selection=decision.value;
+        p.manual=selection;
+        update();
+        rows.children[i]?.querySelector('select')?.focus();
+      });
+      item.append(decision);
+    }
+    rows.append(item);
     const [l,t,r,b]=config.slots[i];
     const mark=document.createElement('span'), tag=document.createElement('span'), letter=document.createElement('b');
     mark.className='marker '+p.state;
     Object.assign(mark.style,{left:l/config.width*100+'%',top:t/config.height*100+'%',width:(r-l)/config.width*100+'%',height:(b-t)/config.height*100+'%'});
-    letter.textContent=label+(p.state==='match'?' ✓':p.state==='unreadable'?' ?':' !');
+    letter.textContent=label+(p.state==='match'?' ✓':p.state==='wrong'?' !':p.manual?' ✓':' ?');
     tag.append(letter);mark.append(tag);marks.append(mark);
   }
 }
@@ -153,6 +197,10 @@ async function inspect(){
       drawImage(video,video.videoWidth,video.videoHeight);stopCamera();
     }
     const observed=config.slots.map(decode);
+    if(!hasLayoutEvidence(expected,observed)){
+      issue='issueLayout';
+      return;
+    }
     const unread=observed.flatMap((code,i)=>code===null?[i]:[]);
     let scores=[];
     if(unread.length){
@@ -166,8 +214,8 @@ async function inspect(){
       }finally{input.dispose();}
     }
     if(token!==version)return;
-    prediction=expected.map((code,i)=>({expected:code,observed:observed[i],
-      state:observed[i]===code?'match':observed[i]?'wrong':scores[unread.indexOf(i)]>=.5?'missing':'unreadable'}));
+    prediction=expected.map((code,i)=>({expected:code,observed:observed[i],manual:'',
+      state:slotState(code,observed[i],scores[unread.indexOf(i)])}));
   }catch(err){
     if(token===version){console.error(err);issue='failed';}
   }finally{if(token===version){busy=false;update();}}
