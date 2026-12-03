@@ -1,0 +1,201 @@
+{
+  "width": 1200,
+  "height": 900,
+  "slots": [
+    [
+      95,
+      94,
+      413,
+      434
+    ],
+    [
+      441,
+      94,
+      759,
+      434
+    ],
+    [
+      787,
+      94,
+      1105,
+      434
+    ],
+    [
+      95,
+      467,
+      413,
+      807
+    ],
+    [
+      441,
+      467,
+      759,
+      807
+    ],
+    [
+      787,
+      467,
+      1105,
+      807
+    ]
+  ],
+  "codes": [
+    "410101",
+    "410102",
+    "410103",
+    "410104",
+    "410105",
+    "410106"
+  ],
+  "size": 112,
+  "examples": {
+    "full": {
+      "split": "test",
+      "file": "05-full.jpg",
+      "kind": "full",
+      "slots": [
+        {
+          "state": "match",
+          "expected": "410101",
+          "observed": "410101"
+        },
+        {
+          "state": "match",
+          "expected": "410102",
+          "observed": "410102"
+        },
+        {
+          "state": "match",
+          "expected": "410103",
+          "observed": "410103"
+        },
+        {
+          "state": "match",
+          "expected": "410104",
+          "observed": "410104"
+        },
+        {
+          "state": "match",
+          "expected": "410105",
+          "observed": "410105"
+        },
+        {
+          "state": "match",
+          "expected": "410106",
+          "observed": "410106"
+        }
+      ]
+    },
+    "missing": {
+      "split": "test",
+      "file": "06-missing.jpg",
+      "kind": "missing",
+      "slots": [
+        {
+          "state": "match",
+          "expected": "410101",
+          "observed": "410101"
+        },
+        {
+          "state": "missing",
+          "expected": "410102",
+          "observed": null
+        },
+        {
+          "state": "match",
+          "expected": "410103",
+          "observed": "410103"
+        },
+        {
+          "state": "match",
+          "expected": "410104",
+          "observed": "410104"
+        },
+        {
+          "state": "match",
+          "expected": "410105",
+          "observed": "410105"
+        },
+        {
+          "state": "match",
+          "expected": "410106",
+          "observed": "410106"
+        }
+      ]
+    },
+    "wrong": {
+      "split": "test",
+      "file": "07-wrong.jpg",
+      "kind": "wrong",
+      "slots": [
+        {
+          "state": "match",
+          "expected": "410101",
+          "observed": "410101"
+        },
+        {
+          "state": "match",
+          "expected": "410102",
+          "observed": "410102"
+        },
+        {
+          "state": "wrong",
+          "expected": "410103",
+          "observed": "410902"
+        },
+        {
+          "state": "match",
+          "expected": "410104",
+          "observed": "410104"
+        },
+        {
+          "state": "match",
+          "expected": "410105",
+          "observed": "410105"
+        },
+        {
+          "state": "match",
+          "expected": "410106",
+          "observed": "410106"
+        }
+      ]
+    },
+    "unreadable": {
+      "split": "test",
+      "file": "08-unreadable.jpg",
+      "kind": "unreadable",
+      "slots": [
+        {
+          "state": "match",
+          "expected": "410101",
+          "observed": "410101"
+        },
+        {
+          "state": "match",
+          "expected": "410102",
+          "observed": "410102"
+        },
+        {
+          "state": "match",
+          "expected": "410103",
+          "observed": "410103"
+        },
+        {
+          "state": "unreadable",
+          "expected": "410104",
+          "observed": null
+        },
+        {
+          "state": "match",
+          "expected": "410105",
+          "observed": "410105"
+        },
+        {
+          "state": "match",
+          "expected": "410106",
+          "observed": "410106"
+        }
+      ]
+    }
+  }
+}

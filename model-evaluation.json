@@ -1,0 +1,17 @@
+{
+  "data": "Synthetic lens carton scenes and manually labelled client-photo crops",
+  "train_scenes": 20,
+  "train_cells": 120,
+  "test_scenes": 12,
+  "test_cells": 72,
+  "occupancy_correct": 72,
+  "empty_correct": 3,
+  "training_client_photos": 2,
+  "training_client_cells": 36,
+  "test_client_photos": 2,
+  "test_client_cells": 24,
+  "test_client_correct": 24,
+  "test_client_empty_expected": 5,
+  "test_client_empty_detected": 5,
+  "test_client_false_empty": 0
+}

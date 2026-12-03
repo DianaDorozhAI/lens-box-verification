@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка боксов с линзами</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="runtime/zxing.min.js"></script>
+  <script type="module" src="lens.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav><a href="https://github.com/DianaDorozhAI/lens-box-verification" data-copy="back">К репозиторию</a><button type="button" id="language">EN</button></nav>
+    <header>
+      <p class="eyebrow" data-copy="eyebrow">MVP · Компьютерное зрение</p>
+      <h1 data-copy="title">Проверка боксов с линзами</h1>
+      <p data-copy="intro">Считайте штрихкоды коробочек с одного кадра и сверьте их с эталонной комплектацией.</p>
+    </header>
+    <section class="workbench" aria-label="MVP">
+      <figure>
+        <div class="picture" id="picture">
+          <img id="photo" src="missing.jpg" alt="Бокс с шестью ячейками">
+          <video id="viewfinder" autoplay muted playsinline hidden></video>
+          <div class="camera-guide" id="camera-guide" hidden aria-hidden="true"></div>
+          <div class="markers" id="markers" aria-hidden="true"></div>
+        </div>
+        <figcaption id="caption">Демонстрационные коробочки и тестовые штрихкоды.</figcaption>
+        <ol id="details" aria-label="Результаты по ячейкам"></ol>
+      </figure>
+      <div class="console">
+        <h2 data-copy="choose">Источник кадра</h2>
+        <div class="samples">
+          <button type="button" data-sample="full" aria-pressed="false" data-copy="full">Полный бокс</button>
+          <button type="button" data-sample="missing" aria-pressed="true" data-copy="missing">Нет коробочки</button>
+          <button type="button" data-sample="wrong" aria-pressed="false" data-copy="wrong">Неверный код</button>
+          <button type="button" data-sample="unreadable" aria-pressed="false" data-copy="unreadable">Код закрыт</button>
+        </div>
+        <div class="samples">
+          <button type="button" id="camera" data-copy="camera">Камера</button>
+          <label class="upload"><span data-copy="upload">Загрузить фото</span><input id="upload" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <p class="guide" data-copy="guide">Снимайте сверху. Совместите бокс с рамкой и оставьте штрихкоды открытыми.</p>
+        <details><summary data-copy="reference">Эталонные штрихкоды</summary><label class="ref"><span data-copy="referenceHelp">По одному коду на ячейку, по рядам слева направо</span><textarea rows="3" id="expected" spellcheck="false"></textarea></label></details>
+        <button id="run" type="button" disabled class="primary" data-copy="run">Проверить кадр</button>
+        <section class="result" aria-live="polite">
+          <p class="eyebrow" data-copy="result">Сверка с эталоном</p>
+          <p id="verdict" class="verdict">Выберите кадр.</p>
+          <p id="subresult" class="detail"></p>
+        </section>
+      </div>
+    </section>
+    <footer><a href="evaluation.json" data-copy="metrics">Протокол испытаний</a><a href="slot-occupancy.onnx" data-copy="model">Модель ONNX</a><a href="credits.txt" data-copy="credits">Модель и лицензии</a></footer>
+  </main>
+</body>
+</html>

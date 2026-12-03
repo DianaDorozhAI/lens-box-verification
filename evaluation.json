@@ -1,0 +1,273 @@
+{
+  "data": "Synthetic lens carton scenes and manually labelled client-photo crops",
+  "train_scenes": 20,
+  "train_cells": 120,
+  "test_scenes": 12,
+  "test_cells": 72,
+  "occupancy_correct": 72,
+  "empty_correct": 3,
+  "training_client_photos": 2,
+  "training_client_cells": 36,
+  "test_client_photos": 2,
+  "test_client_cells": 24,
+  "test_client_correct": 24,
+  "test_client_empty_expected": 5,
+  "test_client_empty_detected": 5,
+  "test_client_false_empty": 0,
+  "exact_scenes": 12,
+  "exact_cells": 72,
+  "checks": [
+    {
+      "scene": "01-full.jpg",
+      "scenario": "full",
+      "expected": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "02-missing.jpg",
+      "scenario": "missing",
+      "expected": [
+        "missing",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "missing",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "03-wrong.jpg",
+      "scenario": "wrong",
+      "expected": [
+        "match",
+        "wrong",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "wrong",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "04-unreadable.jpg",
+      "scenario": "unreadable",
+      "expected": [
+        "match",
+        "match",
+        "unreadable",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "unreadable",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "05-full.jpg",
+      "scenario": "full",
+      "expected": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "06-missing.jpg",
+      "scenario": "missing",
+      "expected": [
+        "match",
+        "missing",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "missing",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "07-wrong.jpg",
+      "scenario": "wrong",
+      "expected": [
+        "match",
+        "match",
+        "wrong",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "wrong",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "08-unreadable.jpg",
+      "scenario": "unreadable",
+      "expected": [
+        "match",
+        "match",
+        "match",
+        "unreadable",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "match",
+        "unreadable",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "09-full.jpg",
+      "scenario": "full",
+      "expected": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "10-missing.jpg",
+      "scenario": "missing",
+      "expected": [
+        "match",
+        "match",
+        "missing",
+        "match",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "missing",
+        "match",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "11-wrong.jpg",
+      "scenario": "wrong",
+      "expected": [
+        "match",
+        "match",
+        "match",
+        "wrong",
+        "match",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "match",
+        "wrong",
+        "match",
+        "match"
+      ],
+      "correct": true
+    },
+    {
+      "scene": "12-unreadable.jpg",
+      "scenario": "unreadable",
+      "expected": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "unreadable",
+        "match"
+      ],
+      "observed": [
+        "match",
+        "match",
+        "match",
+        "match",
+        "unreadable",
+        "match"
+      ],
+      "correct": true
+    }
+  ]
+}

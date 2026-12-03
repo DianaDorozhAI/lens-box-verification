@@ -1,0 +1,22 @@
+Проверка комплектации боксов с контактными линзами
+
+MVP использует синтетические изображения коробочек с тестовыми Code 128.
+Коды и изображения не относятся к клиентской номенклатуре.
+
+ZXing TypeScript считывает штрихкоды (Apache 2.0).
+https://github.com/zxing-js/library
+
+MobileNetV2 из ONNX Model Zoo (Apache 2.0).
+https://huggingface.co/onnxmodelzoo/mobilenetv2-12
+Базовые веса сохранены. Выходной классификатор обучен определять
+наличие коробочки по выделенной области кадра.
+
+ONNX Runtime Web выполняет модель в браузере (MIT).
+https://github.com/microsoft/onnxruntime
+
+Лавандовая палитра взята из MIT-шаблона Kedhareswer Naidu.
+https://21st.dev/@kedhareswer/templates/ai-customer-support-landing-page
+Текстура обложки вдохновлена Dither от Panto.
+https://21st.dev/@panto/templates/dither-ascii-dither-3d-devtool-landing-page
+
+Шрифт Inter распространяется по SIL Open Font License.
